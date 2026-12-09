@@ -6,6 +6,7 @@ This repository contains the community specifications commonly used JavaScript c
 
 - [`#__PURE__` Notation Specification](./pure-notation/pure-notation-spec.md)
 - [`#__NO_SIDE_EFFECTS__` Notation Specification](./no-side-effects-notation/no-side-effects-notation-spec.md)
+- [`package.json` `sideEffects` Field Specification](./package-side-effects/package-side-effects-spec.md)
 
 ## Motivation
 
@@ -17,6 +18,7 @@ This repo also maintains compatibility tables for these notations.
 
 - [`#__PURE__` Notation Compatibility Table](./pure-notation/pure-notation-compatibility.md)
 - [`#__NO_SIDE_EFFECTS__` Notation Compatibility Table](./no-side-effects-notation/no-side-effects-notation-compatibility.md)
+- [`sideEffects` Field Compatibility Table](./package-side-effects/package-side-effects-compatibility.md)
 
 ## Test Cases
 
@@ -24,3 +26,4 @@ Spec-level conformance test cases for each notation. Each case documents the cod
 
 - [`#__PURE__` Test Cases](./pure-notation/test-cases/)
 - [`#__NO_SIDE_EFFECTS__` Test Cases](./no-side-effects-notation/test-cases/)
+- [`sideEffects` Field Test Cases](./package-side-effects/test-cases/)
