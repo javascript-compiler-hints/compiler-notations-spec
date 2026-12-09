@@ -1,9 +1,9 @@
-# `sideEffects` field compatibility table
+# `sideEffects` compatibility table
 
-All three configurations produced an allowed output for each [conformance case](./test-cases/). A tool may retain an evaluation the [draft](./package-side-effects-spec.md) permits it to skip.
+All three configurations passed the [20 conformance cases](./test-cases/). Two bundlers can produce different outputs when the [draft](./package-side-effects-spec.md) permits either keeping or skipping a module.
 
-| Tool | Version and settings | Evidence |
+| Bundler | Configuration | Observed behavior |
 | --- | --- | --- |
-| webpack | 5.99.9, production mode, Node target, minimization disabled | Skipped the [skippable re-export entry](./test-cases/evaluation/skippable-entry.md) and preserved the [listed entry](./test-cases/evaluation/effectful-entry.md). [Documentation](https://webpack.js.org/guides/tree-shaking/#clarifying-tree-shaking-and-sideeffects) |
-| esbuild | 0.25.12, bundling for Node, default tree shaking | Evaluated the entry in both re-export cases. Also skipped the [bare import under false](./test-cases/declarations/false.md). [Documentation](https://esbuild.github.io/api/#ignore-annotations) |
-| Rolldown | 1.0.3, default tree shaking, ESM output | Exercised by the repository's [Vitest suite](../test/package-side-effects.test.ts). |
+| webpack 5.99.9 | Production mode, Node target, minimization disabled | Skipped the [unlisted re-exporting entry](./test-cases/evaluation/skippable-entry.md) and preserved the log in the [explicitly listed entry](./test-cases/evaluation/effectful-entry.md). [webpack documentation](https://webpack.js.org/guides/tree-shaking/#clarifying-tree-shaking-and-sideeffects) |
+| esbuild 0.25.12 | Bundling for Node, default tree shaking | Kept the entry's log in both re-export cases. Skipped the imported file in the [bare import case with `sideEffects: false`](./test-cases/declarations/false.md). |
+| Rolldown 1.0.3 | Default tree shaking, ESM output | The [Vitest suite](../test/package-side-effects.test.ts) runs each bundle and checks its output against the case's expectations. |

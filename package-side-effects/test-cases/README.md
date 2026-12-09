@@ -1,13 +1,18 @@
-# `sideEffects` conformance test cases
+# `sideEffects` conformance cases
 
-Each Markdown file contains one self-contained fixture for the [field specification](../package-side-effects-spec.md). The groups cover [declarations](./declarations/), [path matching](./patterns/), and [module evaluation](./evaluation/).
+Each Markdown file is a self-contained test for the [field specification](../package-side-effects-spec.md). Cases cover [field values](./declarations/), [path matching](./patterns/), and [module evaluation](./evaluation/).
 
-## File format
+## Reading a case
 
-Under **Files**, each fenced block starts with `js` or `json` followed by its relative file path. Write the files into an empty directory. Use `app.mjs` as the application entry, resolve its imports normally, and honor package declarations. Each test uses synchronous ESM and writes to stdout with `console.log`.
+Under **Files**, each code block gives a file's language, relative path, and contents. Write the files into an empty directory and use `app.mjs` as the entry.
 
-Under **Expected output**, `esm` gives the exact stdout lines from running the entry directly. A bundle must produce those lines in order or one of the complete alternatives in `alsoAllowed`. For example, `{"esm": ["init", "app"], "alsoAllowed": [["app"]]}` allows a bundler to skip initialization. Some cases intentionally log from skippable files to make that choice observable. All runs must exit successfully. A passing result checks observable behavior; it does not establish that a tool performed a particular optimization.
+Under **Expected output**, each string represents one line of stdout. For example, `{"esm": ["init", "app"], "alsoAllowed": [["app"]]}` means:
 
-## Validate
+- Running the entry directly with Node.js must print `init` followed by `app`.
+- Running a bundle may print the same two lines or just `app` if the bundler skipped initialization.
 
-Run `pnpm install --frozen-lockfile` and `pnpm test`. Vitest runs each case with Node.js and then bundles it with Rolldown. Other bundlers can reuse the same files and output expectations.
+Some cases deliberately log from a file declared side-effect-free so that either choice is observable. Each run must exit successfully and match one complete sequence in order. When `alsoAllowed` is omitted, only the `esm` sequence is valid.
+
+## Running the cases
+
+Run `pnpm install --frozen-lockfile` and `pnpm test`. Vitest runs each entry with Node.js, then builds it with Rolldown and runs the bundle. Other bundlers can reuse the same files and expectations.
