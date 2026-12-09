@@ -12,7 +12,7 @@ console.log("app");
 ```
 
 ```json pkg/package.json
-{"type":"module","sideEffects":["one.js","two.js","one.js"]}
+{"type": "module", "sideEffects": ["one.js", "two.js", "one.js"]}
 ```
 
 ```js pkg/one.js
@@ -27,8 +27,8 @@ console.log("two");
 console.log("uppercase");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["one","two","app"],["one","two","uppercase","app"]]
+{"esm": ["one", "two", "uppercase", "app"], "alsoAllowed": [["one", "two", "app"]]}
 ```

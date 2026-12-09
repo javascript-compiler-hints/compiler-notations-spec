@@ -9,11 +9,11 @@ console.log("entry");
 ```
 
 ```json package.json
-{"type":"module","sideEffects":false}
+{"type": "module", "sideEffects": false}
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["entry"]]
+{"esm": ["entry"]}
 ```

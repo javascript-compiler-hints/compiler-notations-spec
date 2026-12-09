@@ -22,8 +22,8 @@ console.log("hit");
 console.log("miss");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["hit", "app"], ["hit", "miss", "app"]]
+{"esm": ["hit", "miss", "app"], "alsoAllowed": [["hit", "app"]]}
 ```

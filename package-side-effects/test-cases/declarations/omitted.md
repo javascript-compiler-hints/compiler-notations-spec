@@ -17,8 +17,8 @@ console.log("app");
 console.log("init");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["init", "app"]]
+{"esm": ["init", "app"]}
 ```

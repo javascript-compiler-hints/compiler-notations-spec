@@ -1,6 +1,6 @@
 # An effectful dependency with only a skippable importer
 
-Both modules are reachable in the source graph. The dependency executes if a path to it survives; ESM evaluates it only once even if both paths survive.
+Only the skippable component imports the registration module. Skipping the component can remove the registration effect with it.
 
 ## Files
 
@@ -21,8 +21,8 @@ import "./register.js";
 console.log("registered");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["app"], ["registered", "app"]]
+{"esm": ["registered", "app"], "alsoAllowed": [["app"]]}
 ```

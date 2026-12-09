@@ -27,8 +27,8 @@ console.log("nested");
 console.log("other");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["root", "nested", "app"], ["root", "nested", "other", "app"]]
+{"esm": ["root", "nested", "other", "app"], "alsoAllowed": [["root", "nested", "app"]]}
 ```

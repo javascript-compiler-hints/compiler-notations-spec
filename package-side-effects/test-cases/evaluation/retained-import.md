@@ -1,6 +1,6 @@
 # An effectful dependency with a separate retained import
 
-Both modules are reachable in the source graph. The dependency executes if a path to it survives; ESM evaluates it only once even if both paths survive.
+The application also imports the registration module directly. Its effect must occur exactly once, whether the component is skipped or kept.
 
 ## Files
 
@@ -22,8 +22,8 @@ import "./register.js";
 console.log("registered");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["registered", "app"]]
+{"esm": ["registered", "app"]}
 ```

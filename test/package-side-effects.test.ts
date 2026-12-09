@@ -16,17 +16,15 @@ function run(entry: string): string[] {
 
 it.each(cases)("%s preserves an allowed trace", async (file) => {
   const md = fs.readFileSync(path.join(caseDir, file), "utf8").replaceAll("\r\n", "\n");
-  const [files, output] = md.split("\n## Allowed output\n");
+  const [files, output] = md.split("\n## Expected output\n");
   const expected = output?.trim().match(/^```json\n([\s\S]*?)\n```$/);
-  if (!expected) throw new Error("Expected a JSON block under Allowed output");
-  const traces: unknown = JSON.parse(expected[1]);
-  expect(
-    Array.isArray(traces) &&
-      traces.length > 0 &&
-      traces.every(
-        (lines) => Array.isArray(lines) && lines.every((line) => typeof line === "string"),
-      ),
-  ).toBe(true);
+  if (!expected) throw new Error("Expected a JSON block under Expected output");
+  const { esm, alsoAllowed = [] } = JSON.parse(expected[1]);
+  expect(Array.isArray(alsoAllowed)).toBe(true);
+  const traces = [esm, ...alsoAllowed];
+  for (const lines of traces) {
+    expect(Array.isArray(lines) && lines.every((line) => typeof line === "string")).toBe(true);
+  }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "package-side-effects-"));
   try {
     for (const [, relative, source] of files.matchAll(
@@ -38,7 +36,7 @@ it.each(cases)("%s preserves an allowed trace", async (file) => {
       fs.writeFileSync(dest, source, { flag: "wx" });
     }
     const entry = path.join(dir, "app.mjs");
-    expect(traces).toContainEqual(run(entry));
+    expect(run(entry)).toEqual(esm);
     const build = await rolldown({ input: entry });
     try {
       const bundle = path.join(dir, "bundle.mjs");

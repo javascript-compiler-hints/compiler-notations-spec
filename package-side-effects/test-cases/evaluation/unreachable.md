@@ -10,7 +10,7 @@ console.log(value);
 ```
 
 ```json pkg/package.json
-{"type":"module","sideEffects":["./unreachable.js"]}
+{"type": "module", "sideEffects": ["./unreachable.js"]}
 ```
 
 ```js pkg/value.js
@@ -21,8 +21,8 @@ export const value = "app";
 console.log("unreachable");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["app"]]
+{"esm": ["app"]}
 ```

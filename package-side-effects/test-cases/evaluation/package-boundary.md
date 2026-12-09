@@ -19,15 +19,15 @@ console.log("outer");
 ```
 
 ```json pkg/node_modules/inner/package.json
-{"type":"module","sideEffects":true}
+{"type": "module", "sideEffects": true}
 ```
 
 ```js pkg/node_modules/inner/init.js
 console.log("inner");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["inner", "app"], ["outer", "inner", "app"]]
+{"esm": ["outer", "inner", "app"], "alsoAllowed": [["inner", "app"]]}
 ```

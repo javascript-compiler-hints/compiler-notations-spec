@@ -11,7 +11,7 @@ console.log("app");
 ```
 
 ```json pkg/package.json
-{"type":"module","sideEffects":["./init.js"]}
+{"type": "module", "sideEffects": ["./init.js"]}
 ```
 
 ```js pkg/init.js
@@ -22,8 +22,8 @@ console.log("root");
 console.log("nested");
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["root","app"],["root","nested","app"]]
+{"esm": ["root", "nested", "app"], "alsoAllowed": [["root", "app"]]}
 ```

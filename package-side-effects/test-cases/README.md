@@ -6,10 +6,8 @@ Each Markdown file contains one self-contained fixture for the [field specificat
 
 Under **Files**, each fenced block starts with `js` or `json` followed by its relative file path. Write the files into an empty directory. Use `app.mjs` as the application entry, resolve its imports normally, and honor package declarations. Each test uses synchronous ESM and writes to stdout with `console.log`.
 
-Under **Allowed output**, the JSON array lists all permitted stdout traces. Each trace is an ordered array of lines. For example, `[["app"], ["init", "app"]]` permits either trace in its entirety. An empty inner array denotes no output. Each run must finish successfully.
-
-Some fixtures deliberately put a log in a module declared skippable so that a test can observe an optional optimization. A tool can retain that log. A required log must appear in every allowed trace. An implementation can also use these fixtures to test its optimization choices under a specific configuration.
+Under **Expected output**, `esm` gives the exact stdout lines from running the entry directly. A bundle must produce those lines in order or one of the complete alternatives in `alsoAllowed`. For example, `{"esm": ["init", "app"], "alsoAllowed": [["app"]]}` allows a bundler to skip initialization. Some cases intentionally log from skippable files to make that choice observable. All runs must exit successfully. A passing result checks observable behavior; it does not establish that a tool performed a particular optimization.
 
 ## Validate
 
-Run `pnpm install --frozen-lockfile` and `pnpm test`. Vitest discovers each case, checks ordinary ESM execution with Node.js, then bundles the same entry and checks the result against the same allowed outputs. Other bundlers can consume the files and outputs without depending on the test runner.
+Run `pnpm install --frozen-lockfile` and `pnpm test`. Vitest runs each case with Node.js and then bundles it with Rolldown. Other bundlers can reuse the same files and output expectations.

@@ -10,7 +10,7 @@ render();
 ```
 
 ```json pkg/package.json
-{"type":"module","sideEffects":false}
+{"type": "module", "sideEffects": false}
 ```
 
 ```js pkg/index.js
@@ -24,8 +24,8 @@ export function render() {
 }
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["render"],["barrel","render"]]
+{"esm": ["barrel", "render"], "alsoAllowed": [["render"]]}
 ```

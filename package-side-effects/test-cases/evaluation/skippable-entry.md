@@ -22,8 +22,8 @@ console.log("check");
 export const Watermark = "Watermark";
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["Watermark"], ["check", "Watermark"]]
+{"esm": ["check", "Watermark"], "alsoAllowed": [["Watermark"]]}
 ```

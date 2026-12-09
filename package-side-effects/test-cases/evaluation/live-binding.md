@@ -26,8 +26,8 @@ export function increment() {
 }
 ```
 
-## Allowed output
+## Expected output
 
 ```json
-[["increment", "1"]]
+{"esm": ["increment", "1"]}
 ```
