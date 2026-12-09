@@ -2,7 +2,7 @@
 
 > These specs are in draft and looking for review/feedback. [👉 Motivations & Discussions](https://github.com/js-compiler-hints-spec/compiler-hint-notations-spec-draft/issues/1).
 
-This repository collects draft community specifications for JavaScript compiler hints:
+This repository contains the community specifications commonly used JavaScript compiler hint notations, including:
 
 - [`#__PURE__` Notation Specification](./pure-notation/pure-notation-spec.md)
 - [`#__NO_SIDE_EFFECTS__` Notation Specification](./no-side-effects-notation/no-side-effects-notation-spec.md)
@@ -14,7 +14,7 @@ JavaScript bundlers and minifiers often rely on compiler hint notations to optim
 
 ## Compatibility
 
-Compatibility tables record implementation support for each hint.
+This repo also maintains compatibility tables for these notations.
 
 - [`#__PURE__` Notation Compatibility Table](./pure-notation/pure-notation-compatibility.md)
 - [`#__NO_SIDE_EFFECTS__` Notation Compatibility Table](./no-side-effects-notation/no-side-effects-notation-compatibility.md)
@@ -22,7 +22,7 @@ Compatibility tables record implementation support for each hint.
 
 ## Test Cases
 
-The notation cases specify the expected source ranges. The package-field cases specify a module graph and its allowed observable outputs.
+Spec-level conformance test cases for each notation. Each case documents the code under test and the expected detected range.
 
 - [`#__PURE__` Test Cases](./pure-notation/test-cases/)
 - [`#__NO_SIDE_EFFECTS__` Test Cases](./no-side-effects-notation/test-cases/)
