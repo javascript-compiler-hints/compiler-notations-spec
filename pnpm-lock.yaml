@@ -14,6 +14,9 @@ importers:
       oxfmt:
         specifier: ^0.54.0
         version: 0.54.0
+      rolldown:
+        specifier: 1.0.3
+        version: 1.0.3
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
